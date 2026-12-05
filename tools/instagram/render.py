@@ -21,12 +21,13 @@ Q=[("Do now","Important and urgent","Reviewing the bill of quantities. It sat on
    ("Schedule","Important, not urgent","The tree felling permit from the nature authority."),
    ("Delegate","Urgent, not important","Setting up file access for the planner."),
    ("Park it","Neither","Kitchen wishes. They can wait.")]
+AX=["URGENT","NOT URGENT","Top row: important. Bottom row: not important."]
 def matrix(on=None, full=True):
     cells=''
     for i,(a,b,c) in enumerate(Q):
         cls=' class="on"' if on==i else ''
         cells+=f'<div{cls}><b>{a}</b><span>{b}</span>{"<span>"+c+"</span>" if full else ""}</div>'
-    return f'<div class="mx">{cells}<span class="ax" style="left:0;top:-44px">URGENT</span><span class="ax" style="left:50%;top:-44px;padding-left:4px">NOT URGENT</span><span class="ax" style="left:0;bottom:-44px">Top row: important. Bottom row: not important.</span></div>'
+    return f'<div class="mx">{cells}<span class="ax" style="left:0;top:-44px">{AX[0]}</span><span class="ax" style="left:50%;top:-44px;padding-left:4px">{AX[1]}</span><span class="ax" style="left:0;bottom:-44px">{AX[2]}</span></div>'
 def mx_slide(n,t,h,sub=None):
     return f'<div class="s body">{num(n,t)}<h2 style="font-size:72px;margin-top:40px">{h}</h2>{matrix()}{F.format(t="")}</div>'
 def quad(n,t,i):
@@ -39,6 +40,7 @@ def vs(n,t,h,l,r):
 # posts.json: {"<post name>": [ {"t":"cover","title":..,"sub":..,"tag":..}, {"t":"story","h":..,"lines":[..]},
 #   {"t":"big","s":..}, {"t":"cta","s":..}, {"t":"quote","q":..,"sm":..,"tag":..}, {"t":"matrix","h":..},
 #   {"t":"quad","i":0..3}, {"t":"vs","h":..,"l":[title,[lines]],"r":[title,[lines]]} ] }
+# matrix/quad accept "q":[[name,sub,example]x4] (order TL,TR,BL,BR) and matrix "ax":[left col,right col,bottom note].
 # Use <i>..</i> for gold italic accent words.
 def build(slides):
     n=len(slides); out=[]
@@ -49,8 +51,14 @@ def build(slides):
         elif t=="big": out.append(big(k,n,s["s"]))
         elif t=="cta": out.append(cta(k,n,s["s"]))
         elif t=="quote": out.append(quote(s["q"],s.get("sm",""),s.get("tag","")))
-        elif t=="matrix": out.append(mx_slide(k,n,s["h"]))
-        elif t=="quad": out.append(quad(k,n,s["i"]))
+        elif t=="matrix":
+            global Q, AX
+            if "q" in s: Q=[tuple(x) for x in s["q"]]
+            if "ax" in s: AX=s["ax"]
+            out.append(mx_slide(k,n,s["h"]))
+        elif t=="quad":
+            if "q" in s: Q=[tuple(x) for x in s["q"]]
+            out.append(quad(k,n,s["i"]))
         elif t=="vs": out.append(vs(k,n,s["h"],s["l"],s["r"]))
     return out
 if __name__=="__main__":
