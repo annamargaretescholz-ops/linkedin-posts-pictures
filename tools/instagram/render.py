@@ -36,10 +36,13 @@ def quad(n,t,i):
 def vs(n,t,h,l,r):
     lc=''.join(f'<p>{x}</p>' for x in l[1]); rc=''.join(f'<p>{x}</p>' for x in r[1])
     return f'<div class="s story">{num(n,t)}<h2 style="margin-top:120px">{h}</h2><div class="vs2"><div><h3>{l[0]}</h3>{lc}</div><div><h3>{r[0]}</h3>{rc}</div></div>{F.format(t="")}</div>'
+def steps(n,t,h,items,on=None):
+    rows=''.join(f'<div{" class=on" if on==k else ""}><b>{a}</b><p><strong>{b}</strong><span>{c}</span></p></div>' for k,(a,b,c) in enumerate(items))
+    return f'<div class="s body">{num(n,t)}<h2 style="font-size:72px;margin-top:60px">{h}</h2><div class="st">{rows}</div>{F.format(t="")}</div>'
 # Usage: python3 render.py posts.json outdir
 # posts.json: {"<post name>": [ {"t":"cover","title":..,"sub":..,"tag":..}, {"t":"story","h":..,"lines":[..]},
 #   {"t":"big","s":..}, {"t":"cta","s":..}, {"t":"quote","q":..,"sm":..,"tag":..}, {"t":"matrix","h":..},
-#   {"t":"quad","i":0..3}, {"t":"vs","h":..,"l":[title,[lines]],"r":[title,[lines]]} ] }
+#   {"t":"quad","i":0..3}, {"t":"steps","h":..,"items":[[letter,name,question],..],"on":index or null}, {"t":"vs","h":..,"l":[title,[lines]],"r":[title,[lines]]} ] }
 # matrix/quad accept "q":[[name,sub,example]x4] (order TL,TR,BL,BR) and matrix "ax":[left col,right col,bottom note].
 # Use <i>..</i> for gold italic accent words.
 def build(slides):
@@ -59,6 +62,7 @@ def build(slides):
         elif t=="quad":
             if "q" in s: Q=[tuple(x) for x in s["q"]]
             out.append(quad(k,n,s["i"]))
+        elif t=="steps": out.append(steps(k,n,s["h"],s["items"],s.get("on")))
         elif t=="vs": out.append(vs(k,n,s["h"],s["l"],s["r"]))
     return out
 if __name__=="__main__":
