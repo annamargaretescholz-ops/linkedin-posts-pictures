@@ -37,7 +37,14 @@ def draw_el(img, e, t):
     dy = int((1 - ease((t - t0) / 0.4)) * 36)
     layer = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
     typ = e.get('type', 'text'); y = e['y'] + dy
-    if typ == 'label':
+    if typ == 'dot':  # gold dot falls from y0 to y within 0.7 s, small bounce
+        p = max(0.0, min(1.0, (t - t0) / 0.7)); yy = e['y0'] + (e['y'] - e['y0']) * p * p
+        if p >= 1: yy = e['y'] - abs(__import__('math').sin(min(1.0, (t - t0 - 0.7) / 0.35) * 3.1416)) * 40
+        r = e.get('r', 34); cx = W / 2 + e.get('dx', 0)
+        d.ellipse([cx - r, yy - r, cx + r, yy + r], fill=GOLD2 + (255,)); y = None
+    elif typ == 'rule':  # thin horizontal line
+        w = e.get('w', 520); d.line([((W - w) / 2, e['y']), ((W + w) / 2, e['y'])], fill=(80, 74, 66), width=3)
+    elif typ == 'label':
         f = font(False, 30); txt = e['text'].upper()
         w = d.textlength(txt, font=f); d.text(((W - w) / 2, y), txt, font=f, fill=GOLD)
         d.line([(W / 2 - 60, y + 54), (W / 2 + 60, y + 54)], fill=GOLD, width=2)

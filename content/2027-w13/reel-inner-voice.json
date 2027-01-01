@@ -1,0 +1,13 @@
+{"duration": 11, "els": [
+ {"type":"label","text":"Beyond the plan","y":150,"t0":0,"t1":11},
+ {"type":"text","text":"Something falls\non the floor.","y":330,"size":104,"t0":0.1,"t1":2.6},
+ {"type":"rule","y":1130,"w":560,"t0":0.1,"t1":2.6},
+ {"type":"dot","y0":650,"y":1094,"r":34,"t0":0.6,"t1":2.6},
+ {"type":"text","text":"How I used to react:","y":330,"size":46,"serif":false,"color":"#A9A296","t0":2.9,"t1":6.0},
+ {"type":"text","text":"\u201cOh great,\nyou stupid cow.\u201d","y":460,"size":108,"t0":3.2,"t1":6.0,"strike":4.8},
+ {"type":"text","text":"Today:","y":330,"size":46,"serif":false,"color":"#A9A296","t0":6.3,"t1":8.6},
+ {"type":"gold","text":"It fell. I\u2019ll wipe it up.","y":460,"size":54,"t0":6.5,"t1":8.6},
+ {"type":"text","text":"Sometimes I laugh about it.","y":690,"size":50,"serif":false,"color":"#A9A296","t0":7.3,"t1":8.6},
+ {"type":"text","text":"Courage can be quiet.\nLike a kinder voice\nin your own head.","y":380,"size":88,"t0":8.9,"t1":11},
+ {"type":"text","text":"What does yours say\nwhen something slips?","y":880,"size":48,"serif":false,"color":"#C2A06A","t0":9.6,"t1":11}
+]}

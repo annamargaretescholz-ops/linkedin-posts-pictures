@@ -1,0 +1,13 @@
+{"duration": 11, "els": [
+ {"type":"label","text":"Beyond the plan","y":150,"t0":0,"t1":11},
+ {"type":"text","text":"Before I speak,\nI worry about:","y":300,"size":100,"t0":0.1,"t1":3.4},
+ {"type":"chip","text":"My filler words","y":640,"size":50,"t0":0.8,"t1":3.4,"minw":560},
+ {"type":"chip","text":"A messy ending","y":780,"size":50,"t0":1.2,"t1":3.4,"minw":560},
+ {"type":"chip","text":"How I come across","y":920,"size":50,"t0":1.6,"t1":3.4,"minw":560},
+ {"type":"text","text":"When I listen,\nI notice none of it.","y":300,"size":100,"t0":3.7,"t1":6.4},
+ {"type":"text","text":"I\u2019m busy with my own\npictures and memories.","y":640,"size":52,"serif":false,"color":"#A9A296","t0":4.5,"t1":6.4},
+ {"type":"text","text":"What stays:","y":330,"size":50,"serif":false,"color":"#A9A296","t0":6.7,"t1":8.6},
+ {"type":"gold","text":"The message.","y":460,"size":66,"t0":6.9,"t1":8.6},
+ {"type":"text","text":"We worry about how we\ncome across far more\nthan we need to.","y":360,"size":84,"t0":8.9,"t1":11},
+ {"type":"text","text":"Say it anyway.","y":820,"size":56,"serif":false,"color":"#C2A06A","t0":9.6,"t1":11}
+]}

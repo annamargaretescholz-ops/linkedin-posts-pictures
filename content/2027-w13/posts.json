@@ -1,0 +1,169 @@
+{
+ "2027-03-30-raci": [
+  {
+   "t": "cover",
+   "title": "Who actually decides?",
+   "sub": "RACI in 60 seconds. The simple matrix behind fewer “I thought you had it” moments.",
+   "tag": "PM TOOL"
+  },
+  {
+   "t": "story",
+   "h": "Four letters per task",
+   "lines": [
+    "For every task or decision, you write down who plays which role.",
+    "Ten minutes in a kickoff. Far fewer surprises later."
+   ]
+  },
+  {
+   "t": "steps",
+   "h": "The four roles",
+   "items": [
+    [
+     "R",
+     "Responsible",
+     "Does the work."
+    ],
+    [
+     "A",
+     "Accountable",
+     "Owns the result. Says yes or no."
+    ],
+    [
+     "C",
+     "Consulted",
+     "Is asked before. A two way conversation."
+    ],
+    [
+     "I",
+     "Informed",
+     "Is told after. One way."
+    ]
+   ],
+   "on": 1
+  },
+  {
+   "t": "big",
+   "s": "Two people accountable usually means nobody is.<br><br>One task. Exactly one <i>A</i>."
+  },
+  {
+   "t": "vs",
+   "h": "Two common traps",
+   "l": [
+    "Too many C’s",
+    [
+     "Everyone is asked. Nothing moves.",
+     "Ask: whose input would actually change the decision?"
+    ]
+   ],
+   "r": [
+    "No R at all",
+    [
+     "Someone owns it. Nobody does it.",
+     "Ask: in whose calendar does this work sit?"
+    ]
+   ]
+  },
+  {
+   "t": "story",
+   "h": "Try it in your next kickoff",
+   "lines": [
+    "List the five decisions that worry you most.",
+    "Give each one an R, an A, the C’s and the I’s.",
+    "Write names, not departments."
+   ]
+  },
+  {
+   "t": "cta",
+   "s": "Save this for your next kickoff. Share it with the person who always <i>thought you had it</i>."
+  }
+ ],
+ "2027-04-01-waterfall-agile": [
+  {
+   "t": "cover",
+   "title": "Waterfall or agile?",
+   "sub": "Then vs now. Why “which one is better” is the wrong question.",
+   "tag": "THEN VS NOW"
+  },
+  {
+   "t": "vs",
+   "h": "Two worlds I’ve worked in",
+   "l": [
+    "Then: construction",
+    [
+     "Strict waterfall.",
+     "Plan first, then build phase by phase.",
+     "A fixed move in date."
+    ]
+   ],
+   "r": [
+    "Now: tech",
+    [
+     "Agile product teams.",
+     "Short cycles.",
+     "“That’s what we’re doing next.”"
+    ]
+   ]
+  },
+  {
+   "t": "story",
+   "h": "The better question",
+   "lines": [
+    "Not: which method is right?",
+    "But: how much do we already know?",
+    "About <i>what</i> we build. And about <i>how</i> we build it."
+   ]
+  },
+  {
+   "t": "matrix",
+   "h": "Four situations",
+   "q": [
+    [
+     "Plan it",
+     "Waterfall works",
+     "Approved drawings, proven methods."
+    ],
+    [
+     "Test the how",
+     "Hybrid",
+     "Fixed goal, technology new to the team."
+    ],
+    [
+     "Ask the user",
+     "Short loops",
+     "Known build, unclear needs."
+    ],
+    [
+     "Experiment",
+     "Agile",
+     "New product, new tech. Small steps."
+    ]
+   ],
+   "ax": [
+    "HOW IS CLEAR",
+    "HOW IS UNCLEAR",
+    "Top row: what is clear. Bottom row: what is unclear."
+   ]
+  },
+  {
+   "t": "story",
+   "h": "Most projects mix",
+   "lines": [
+    "Parts of one project can sit in different boxes.",
+    "So sort the work packages, not the whole project.",
+    "A detailed plan in the bottom right box mostly buys false certainty."
+   ]
+  },
+  {
+   "t": "cta",
+   "s": "Save this for the next <i>waterfall or agile</i> debate in your team."
+  }
+ ],
+ "2027-04-02-the-problem": [
+  {
+   "t": "quote",
+   "q": "My job isn’t the feature. It’s the <i>problem</i>.",
+   "sm": "Behind the scenes of customer success.",
+   "tag": "BEHIND THE SCENES"
+  }
+ ]
+}
